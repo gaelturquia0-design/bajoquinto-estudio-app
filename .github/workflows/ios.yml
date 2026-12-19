@@ -1,0 +1,17 @@
+name: Build iOS (PWABuilder)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar pods y revisar proyecto
+        working-directory: src
+        run: |
+          pod install
+          ls -la
