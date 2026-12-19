@@ -10,8 +10,14 @@ jobs:
       - name: Descargar código
         uses: actions/checkout@v4
 
-      - name: Instalar pods y revisar proyecto
+      - name: Instalar dependencias
+        working-directory: src
+        run: pod install
+
+      - name: Compiliar proyecto
         working-directory: src
         run: |
-          pod install
-          ls -la
+          xcodebuild clean build \
+            -workspace *.xcworkspace \
+            -scheme *.xcodeproj \
+            -configuration Release
